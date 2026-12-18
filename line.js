@@ -5,7 +5,9 @@
     { key: "band",  name: "Band",  defect: 5,  escape: "porosity in band" },
     { key: "head",  name: "Head",  defect: 7,  escape: "weak solder on head" },
     { key: "stone", name: "Stone", defect: 10, escape: "loose stone" },
+    { key: "box",   name: "Box",   defect: 4,  escape: "damaged box" },   // used at packaging
   ];
+  const RING_LANES = 3;       // band, head and stone go into the ring; the box is used at packaging
   const CYCLE = 1.0;          // s per part per lane (max 1 part/s)
   const TRAVEL = 2.5;         // s on a lane conveyor
   const SPACING = 0.14;       // min gap between parts on a conveyor (fraction)
@@ -20,7 +22,7 @@
   // ---------- DOM ----------
   const $ = id => document.getElementById(id);
   const canvas = $("line"), ctx = canvas.getContext("2d");
-  const W = 1000, H = 360;
+  const W = 1000, H = 400;
 
   // ---------- state ----------
   let S;
@@ -65,7 +67,7 @@
     setMode("fault"); log(`FAULT: ${f}. Line halted.`, "bad");
   };
   $("clear").onclick = () => { if (S.mode === "fault") { setMode("stopped"); log("Fault cleared. Press Start to resume."); } };
-  $("reset").onclick = () => { S = fresh(); $("log").innerHTML = ""; log(`Reset. Target ${S.target} rings · defects Band ${pct(S.lanes[0].defect)}, Head ${pct(S.lanes[1].defect)}, Stone ${pct(S.lanes[2].defect)}.`); renderStatus(); };
+  $("reset").onclick = () => { S = fresh(); $("log").innerHTML = ""; log(`Reset. Target ${S.target} rings · defects Band ${pct(S.lanes[0].defect)}, Head ${pct(S.lanes[1].defect)}, Stone ${pct(S.lanes[2].defect)}, Box ${pct(S.lanes[3].defect)}.`); renderStatus(); };
   const pct = x => Math.round(x * 100) + "%";
 
   // ---------- simulation step ----------
@@ -118,8 +120,8 @@
         A.busy = false; S.built++;
         S.rings.push({ stage: "toInspect", t: 0, escape: A.ring.escape });
       }
-    } else if (S.lanes.every(l => l.buffer.length)) {
-      const parts = S.lanes.map(l => l.buffer.shift());
+    } else if (S.lanes.slice(0, RING_LANES).every(l => l.buffer.length)) {
+      const parts = S.lanes.slice(0, RING_LANES).map(l => l.buffer.shift());
       const bad = parts.map((p, i) => p.defect ? S.lanes[i].escape : null).find(Boolean);
       A.busy = true; A.t = 0; A.ring = { escape: bad || null };
     }
@@ -134,7 +136,14 @@
         if (reason) { r.stage = "done"; S.rejected++; S.rejFlash = 0.6; log(`Ring #${S.built} rejected at inspection: ${reason}.`, "bad"); }
         else { r.stage = "toPack"; r.t = 0; }
       }
-      else if (r.stage === "toPack" && r.t >= MOVE) { r.stage = "pack"; r.t = 0; }
+      else if (r.stage === "toPack" && r.t >= MOVE) {
+        // packaging needs a ring box from the box lane
+        const boxLane = S.lanes[RING_LANES];
+        if (!boxLane.buffer.length) { r.t = MOVE; continue; }   // wait for a box
+        const box = boxLane.buffer.shift();
+        if (box.defect) { boxLane.rejected++; boxLane.flash = 0.4; log("Box rejected at packaging: damaged box, replaced.", "bad"); r.t = MOVE; continue; }
+        r.stage = "pack"; r.t = 0;
+      }
       else if (r.stage === "pack" && r.t >= PACK) {
         r.stage = "done"; S.packed++;
         if (S.packed % 10 === 0 && S.packed < S.target) log(`${S.packed} rings packed.`, "ok");
@@ -173,7 +182,7 @@
     belt: "#26324d", beltLine: "#33415f", text: "#c9d3e6", dim: "#7f8ca8",
     gold: "#e7c25a", goldDark: "#b8860b", stone: "#cfe6ff", bad: "#ff6b5a", ok: "#58d39a",
   };
-  const laneY = [80, 170, 260];
+  const laneY = [70, 150, 230, 310];
   const X0 = 110, X1 = 440, GATE = 455, BUF0 = 490, MAINY = 170;
   const ASMX = 700, INSX = 815, PACKX = 930;
 
@@ -189,6 +198,11 @@
     } else if (kind === "stone") {
       ctx.fillStyle = defect ? "#8aa0b8" : C.stone;
       ctx.beginPath(); ctx.moveTo(x - 8, y - 3); ctx.lineTo(x - 4, y - 8); ctx.lineTo(x + 4, y - 8); ctx.lineTo(x + 8, y - 3); ctx.lineTo(x, y + 8); ctx.closePath(); ctx.fill();
+    } else if (kind === "box") {
+      // velvet ring box: dark red body with a gold lid line
+      ctx.fillStyle = defect ? "#5a3a3a" : "#a8324a";
+      ctx.fillRect(x - 8, y - 6, 16, 13);
+      ctx.fillStyle = C.gold; ctx.fillRect(x - 8, y - 2, 16, 2);
     } else if (kind === "ring") {
       ctx.strokeStyle = C.gold; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.arc(x, y + 3, 9, 0, Math.PI * 2); ctx.stroke();
@@ -228,7 +242,7 @@
       label(l.name, 30, y + 14, C.text, "left", 14);
       belt(X0, X1 + 10, y, moving && !l.blocked);
       // gate
-      ctx.fillStyle = l.flash > 0 ? C.bad : (l.blocked ? "#e0a03a" : "#3f4d6e");
+      ctx.fillStyle = l.flash > 0 ? C.bad : ((l.blockedFor || 0) >= 6 ? "#e0a03a" : "#3f4d6e");
       ctx.fillRect(GATE - 2, y - 8, 4, 30);
       // parts on belt
       l.items.forEach(it => part(l.key, X0 + 10 + it.p * (X1 - X0 - 10), y, it.defect));
@@ -241,7 +255,9 @@
       label(`${l.buffer.length}/${BUFFER}`, BUF0 + 5 * 22 + 6, y + 13, l.buffer.length === BUFFER ? "#e0a03a" : C.dim, "left", 12);
       // feeder line to assembly
       ctx.strokeStyle = "#33415f"; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(BUF0 + 5 * 22 + 40, y + 13); ctx.lineTo(ASMX - 40, MAINY - 18); ctx.stroke(); ctx.setLineDash([]);
+      const toX = i < RING_LANES ? ASMX - 40 : PACKX;     // the box goes to packaging
+      const toY = i < RING_LANES ? MAINY - 18 : MAINY + 30;
+      ctx.beginPath(); ctx.moveTo(BUF0 + 5 * 22 + 40, y + 13); ctx.lineTo(toX, toY); ctx.stroke(); ctx.setLineDash([]);
     });
 
     // main line
@@ -265,15 +281,15 @@
 
     // reject bin and packed count
     ctx.strokeStyle = S.rejFlash > 0 ? C.bad : "#e0a03a"; ctx.lineWidth = 2;
-    roundRect(INSX - 40, 268, 80, 34, 6); ctx.stroke();
-    label("REJECT BIN", INSX, 254, C.dim, "center", 11);
-    label(String(S.rejected), INSX, 285, S.rejFlash > 0 ? C.bad : C.text, "center", 15);
-    ctx.strokeStyle = C.ok; roundRect(PACKX - 40, 268, 80, 34, 6); ctx.stroke();
-    label("PACKED", PACKX, 254, C.dim, "center", 11);
-    label(`${S.packed}/${S.target}`, PACKX, 285, C.ok, "center", 15);
+    roundRect(INSX - 40, 288, 80, 34, 6); ctx.stroke();
+    label("REJECT BIN", INSX, 274, C.dim, "center", 11);
+    label(String(S.rejected), INSX, 305, S.rejFlash > 0 ? C.bad : C.text, "center", 15);
+    ctx.strokeStyle = C.ok; roundRect(PACKX - 40, 288, 80, 34, 6); ctx.stroke();
+    label("PACKED", PACKX, 274, C.dim, "center", 11);
+    label(`${S.packed}/${S.target}`, PACKX, 305, C.ok, "center", 15);
 
     // furnace
-    label(`FURNACE ${Math.round(S.temp)} °C`, ASMX, 285, S.temp > 900 ? C.gold : C.dim, "center", 12);
+    label(`FURNACE ${Math.round(S.temp)} °C`, ASMX, 305, S.temp > 900 ? C.gold : C.dim, "center", 12);
   }
 
   // ---------- DOM updates ----------
@@ -300,7 +316,7 @@
     $("progress-bar").style.width = Math.min(100, (S.packed / S.target) * 100) + "%";
     $("temp").textContent = Math.round(S.temp) + " °C";
     S.lanes.forEach(l => {
-      $("lane-" + l.key).textContent = `${l.made} made · ${l.rejected} QC rejects${l.blocked ? " · BLOCKED" : ""}`;
+      $("lane-" + l.key).textContent = `${l.made} made · ${l.rejected} QC rejects${(l.blockedFor || 0) >= 6 ? " · BLOCKED" : ""}`;
     });
   }
 

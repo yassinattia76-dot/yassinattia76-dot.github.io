@@ -207,9 +207,9 @@ ring_line,line=L01 furnace_temp=610.0,state_code=1i,state=&quot;running&quot;,pa
     <section class="hw" id="product">
       <div class="eyebrow"><b>Week 06</b> / Product definition</div>
       <h2>Define a product: the gold ring</h2>
-      <p class="intro">An 18k gold solitaire ring made of three parts. Each part has its own lane, so a bad part can be replaced without throwing away the good parts already waiting in the other buffers.</p>
+      <p class="intro">An 18k gold solitaire ring with four components: band, head, stone and ring box. Each component has its own lane, so a bad part can be replaced without throwing away the good parts already waiting in the other buffers.</p>
 
-      <div class="grid3">
+      <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
         <div class="comp">
           <svg viewBox="0 0 60 40" width="60" height="40" aria-hidden="true"><ellipse cx="30" cy="22" rx="22" ry="10" fill="none" stroke="#c9971c" stroke-width="5"/></svg>
           <h3>Band</h3><p>The round part that goes around the finger. Cast, then sized.</p>
@@ -225,11 +225,16 @@ ring_line,line=L01 furnace_temp=610.0,state_code=1i,state=&quot;running&quot;,pa
           <h3>Stone</h3><p>Round brilliant-cut stone set into the head.</p>
           <div class="spec">Cubic zirconia · 6 mm · round cut</div>
         </div>
+        <div class="comp">
+          <svg viewBox="0 0 60 40" width="60" height="40" aria-hidden="true"><rect x="16" y="10" width="28" height="24" rx="3" fill="#a8324a"/><rect x="16" y="17" width="28" height="3" fill="#c9971c"/></svg>
+          <h3>Ring box</h3><p>Velvet box the finished ring is packed in at the last station.</p>
+          <div class="spec">Velvet · 50 × 50 mm · size label</div>
+        </div>
       </div>
 
       <p class="label" style="margin-top:28px">Process</p>
       <div class="flow" style="margin-top:0">
-        <span>Cast band</span><i>+</i><span>Make head</span><i>+</i><span>Cut stone</span><i>→</i>
+        <span>Cast band</span><i>+</i><span>Make head</span><i>+</i><span>Cut stone</span><i>+</i><span>Make box</span><i>→</i>
         <span>QC gates</span><i>→</i><span>Buffers (5)</span><i>→</i><span>Solder + set</span><i>→</i><span>Inspection</span><i>→</i><span>Polish + pack</span>
       </div>
 
@@ -240,7 +245,8 @@ ring_line,line=L01 furnace_temp=610.0,state_code=1i,state=&quot;running&quot;,pa
         <tr><td>Head QC gate</td><td>Prong count and seat diameter</td><td>Bent or missing prong</td></tr>
         <tr><td>Stone QC gate</td><td>Diameter and chip check</td><td>Chipped or wrong-size stone</td></tr>
         <tr><td>Final inspection</td><td>10× loupe, 5 N stone hold test, solder joint</td><td>Loose stone, weak solder, scratches</td></tr>
-        <tr><td>Packaging</td><td>Count and box label</td><td>Missing ring or wrong size label</td></tr>
+        <tr><td>Box QC gate</td><td>Visual + label check</td><td>Damaged box, wrong size label</td></tr>
+        <tr><td>Packaging</td><td>Ring placed in box, count</td><td>Damaged box found late (box replaced)</td></tr>
       </table>
       <div class="links"><a href="line.html">Open the production line simulation →</a></div>
     </section>

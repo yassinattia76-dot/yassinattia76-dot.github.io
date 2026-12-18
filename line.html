@@ -30,8 +30,8 @@
     .progress .track { flex: 1; height: 6px; background: #26324d; border-radius: 3px; overflow: hidden; }
     #progress-bar { height: 100%; width: 0; background: var(--gold); transition: width .2s; }
     .canvas-wrap { background: #0e1422; border-radius: 12px; overflow-x: auto; }
-    #line { width: 100%; min-width: 760px; aspect-ratio: 1000 / 360; display: block; }
-    .lane-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    #line { width: 100%; min-width: 760px; aspect-ratio: 1000 / 400; display: block; }
+    .lane-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
     .lane-stat { background: #1b2640; border-radius: 10px; padding: 10px 12px; font-family: var(--mono); font-size: 12px; color: #aeb8cc; }
     .lane-stat b { color: #fff; display: block; font-size: 13px; margin-bottom: 2px; }
     .kpis { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 12px; }
@@ -68,7 +68,7 @@
     <div class="page-head">
       <div class="eyebrow"><b>02</b> / Final project</div>
       <h1>Gold ring production line<span class="dot">.</span></h1>
-      <p>Three lanes make the parts of a gold ring: the band, the prong head and the gemstone. Each part passes a quality gate, waits in a buffer, then the ring is assembled, inspected, polished and packed.</p>
+      <p>Four lanes make the four components: the gold band, the prong head, the gemstone and the ring box. Each part passes a quality gate and waits in a buffer. Then the ring is assembled, inspected, and packed in its box.</p>
     </div>
 
     <div class="panel">
@@ -100,6 +100,7 @@
           <label class="ctl-label">Band % <input class="ctl-input" id="def-band" type="number" min="0" max="100" value="5"></label>
           <label class="ctl-label">Head % <input class="ctl-input" id="def-head" type="number" min="0" max="100" value="7"></label>
           <label class="ctl-label">Stone % <input class="ctl-input" id="def-stone" type="number" min="0" max="100" value="10"></label>
+          <label class="ctl-label">Box % <input class="ctl-input" id="def-box" type="number" min="0" max="100" value="4"></label>
         </div>
       </details>
 
@@ -114,6 +115,7 @@
         <div class="lane-stat"><b>Band lane</b><span id="lane-band">0 made</span></div>
         <div class="lane-stat"><b>Head lane</b><span id="lane-head">0 made</span></div>
         <div class="lane-stat"><b>Stone lane</b><span id="lane-stone">0 made</span></div>
+        <div class="lane-stat"><b>Box lane</b><span id="lane-box">0 made</span></div>
       </div>
 
       <div class="kpis">
@@ -136,11 +138,11 @@
       <div class="note">
         <h3>How the line works</h3>
         <ul>
-          <li>Each lane makes at most one part per second: a cast gold band, a prong head, or a cut gemstone.</li>
+          <li>Four lanes each make at most one part per second: a cast gold band, a prong head, a cut gemstone and a ring box.</li>
           <li>The QC gate removes 95% of defective parts. Good parts wait in a buffer with five places.</li>
           <li>Assembly takes one of each part, solders the head to the band and sets the stone (2 s). This is the bottleneck.</li>
           <li>Final inspection rejects rings with a defect QC missed (porosity, weak solder, loose stone) or a polish scratch.</li>
-          <li>Only rings that pass are polished and packed, and only those count toward the target.</li>
+          <li>Only rings that pass are packed in a ring box from the fourth lane, and only those count toward the target. A damaged box is replaced.</li>
         </ul>
       </div>
       <div class="note">

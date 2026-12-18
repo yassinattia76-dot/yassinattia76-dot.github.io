@@ -27,7 +27,7 @@
       <div>
         <div class="eyebrow">SRH Berlin &nbsp;/&nbsp; Applied Mechatronics &nbsp;/&nbsp; 2026</div>
         <h1>Advanced<br>Programming<span class="dot">.</span></h1>
-        <p class="lead">I'm Yassin Ahmed. I write code that controls moving things, from a ship dodging falling enemies to a three-lane line that builds gold rings.</p>
+        <p class="lead">I'm Yassin Ahmed. I write code that controls moving things, from a ship dodging falling enemies to a four-lane line that builds and boxes gold rings.</p>
         <div class="actions">
           <a class="btn btn-dark" href="game.html">Play Star Blaster ↗</a>
           <a class="btn-link" href="line.html">Run the ring line →</a>
@@ -35,7 +35,7 @@
       </div>
 
       <div class="figure">
-        <svg viewBox="0 0 420 330" role="img" aria-label="Exploded drawing of the three gold ring components">
+        <svg viewBox="0 0 420 340" role="img" aria-label="Exploded drawing of the four components: stone, head, band and ring box">
           <defs>
             <linearGradient id="g" x1="0" x2="1">
               <stop offset="0" stop-color="#e7c25a"/>
@@ -55,7 +55,11 @@
             <!-- 03 band -->
             <ellipse cx="200" cy="245" rx="92" ry="34" fill="url(#g)"/>
             <ellipse cx="200" cy="240" rx="74" ry="22" fill="#f6ecd0"/>
+            <!-- 04 ring box -->
+            <rect x="170" y="296" width="60" height="34" rx="4" fill="#a8324a"/>
+            <line x1="170" y1="306" x2="230" y2="306" stroke="#c9971c" stroke-width="3"/>
           </g>
+          <line x1="235" y1="314" x2="320" y2="314" stroke="#7d6420" stroke-width="1" stroke-dasharray="4 4"/>
           <!-- guide lines -->
           <g stroke="#7d6420" stroke-width="1" stroke-dasharray="4 4">
             <line x1="200" y1="100" x2="200" y2="114"/>
@@ -68,9 +72,10 @@
             <text x="326" y="66">01 Stone</text>
             <text x="326" y="149">02 Head</text>
             <text x="326" y="249">03 Band</text>
+            <text x="326" y="318">04 Box</text>
           </g>
         </svg>
-        <div class="caption">FIG. 01 &nbsp;/&nbsp; GOLD RING ASSEMBLY</div>
+        <div class="caption">FIG. 01 &nbsp;/&nbsp; GOLD RING ASSEMBLY · 4 COMPONENTS</div>
       </div>
     </section>
 
@@ -149,7 +154,7 @@
         </a>
         <a class="row" href="line.html">
           <div class="eyebrow">Project 02</div>
-          <div><h3>Gold ring production line</h3><p>Three part lanes, quality checks, buffers, assembly, inspection and packaging.</p></div>
+          <div><h3>Gold ring production line</h3><p>Four component lanes (band, head, stone, box), quality checks, buffers, assembly, inspection and packaging. Python backend, InfluxDB and Grafana.</p></div>
           <span>↗</span>
         </a>
         <a class="row" href="versions.html">
