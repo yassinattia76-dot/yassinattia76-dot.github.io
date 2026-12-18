@@ -156,6 +156,9 @@
       <h2>The full project: Python backend, HMI, InfluxDB and Grafana</h2>
       <p style="color:var(--muted);max-width:760px;margin-top:-14px">The demo above runs in your browser. The full project runs the line logic in <b>Python</b>, with four components: band, head, stone and ring box. An HMI controls it, and data goes to <b>InfluxDB</b> and a <b>Grafana</b> dashboard. Every defective part or ring is logged with its ID, the station that rejected it and the reason.</p>
       <img src="images/hmi-backend.jpg" alt="HMI of the Python backend: Start, Stop, Reset and fault buttons, four component lanes with QC gates and buffers, stations, OEE and a table of defective items with their reasons" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:8px 0 22px" loading="lazy">
+      <h3 style="margin:6px 0 10px">Live Grafana dashboard</h3>
+      <img src="images/grafana-dashboard.jpg" alt="Grafana dashboard with live data from the Python backend: furnace temperature, machine state timeline with a fault and a stop, 183 rings packed, 841 parts produced, production and rejects over time, OEE 87.3%, rejects by station and a table of the latest defects with their reasons" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:0 0 8px" loading="lazy">
+      <p style="color:var(--muted);font-size:14px;margin:0 0 22px">Real data from the Python backend, stored in InfluxDB 2.7 and shown in Grafana 11. The run includes one furnace over-temperature fault and one operator stop. OEE 87.3%.</p>
       <div class="two-col" style="margin-top:0">
         <div class="note">
           <h3>What it does</h3>

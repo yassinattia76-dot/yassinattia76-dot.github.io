@@ -50,6 +50,13 @@ python server.py
 
 Open http://localhost:3000 → dashboard **Gold ring line L01**.
 
+**Without Docker** (how it was tested on Windows): download the Windows builds of InfluxDB 2.7
+and Grafana 11 from their official sites. Start `influxd.exe`, create org `srh`, bucket `ringline`
+and the token from `docker-compose.yml`, and start Grafana with `grafana/datasource.yml`
+(URL `http://127.0.0.1:8086`) and the dashboard JSON as provisioning files.
+
+![Grafana dashboard](../images/grafana-dashboard.jpg)
+
 ## Files
 
 | File | What it does |

@@ -192,8 +192,8 @@ ring_line,line=L01 furnace_temp=527.9,state_code=1i,state=&quot;running&quot;,pa
 ring_line,line=L01 furnace_temp=610.0,state_code=1i,state=&quot;running&quot;,parts_made=15i,rejected=0i,built=2i,packed=2i,availability=1.0000,performance=0.8000,quality=1.0000,oee=0.8000 1797589092638185600</pre>
 
       <p style="margin-top:18px">
-        <span class="status-tag done">Done</span> Script tested in dry-run mode. Dashboard JSON is valid with 6 panels.<br>
-        <span class="status-tag todo" style="margin-top:8px">To do</span> Live test with Docker and a Grafana screenshot.
+        <span class="status-tag done">Done</span> Tested live: the Python backend writes to InfluxDB 2.7 and Grafana 11 shows the data.<br>
+        <img src="images/grafana-dashboard.jpg" alt="Grafana dashboard of the gold ring line with live data" style="width:100%;border-radius:12px;border:1px solid var(--line);margin-top:14px" loading="lazy">
       </p>
       <div class="links">
         <a href="homework/monitoring/ring_line_monitor.py" download>ring_line_monitor.py ↓</a>
