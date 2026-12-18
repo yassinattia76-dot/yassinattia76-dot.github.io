@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game versions · Yassin Ahmed</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .ver { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start; padding: 44px 0; border-top: 1px solid var(--line); }
+    .ver img { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #0f0f19; }
+    .ver h2 { font-size: 30px; margin: 10px 0 12px; }
+    .ver p { color: var(--muted); }
+    .ver ul { padding-left: 18px; color: var(--muted); }
+    .ver li { margin-bottom: 6px; }
+    .meta { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 18px; }
+    .chip { font-family: var(--mono); font-size: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 4px 11px; }
+    .chip b { color: var(--gold); }
+    .links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .links a { color: var(--ink); text-decoration-color: var(--gold); text-underline-offset: 4px; }
+    table.cmp { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 12px; overflow: hidden; font-size: 15px; }
+    table.cmp th, table.cmp td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+    table.cmp th { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: #fbfaf6; }
+    @media (max-width: 860px) { .ver { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">YA<span>.</span></a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="game.html">Pygame</a>
+        <a href="line.html">Production line</a>
+        <a class="active" href="versions.html">Versions</a>
+        <a href="homework.html">Homework</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div class="eyebrow"><b>Week 02</b> / Game versions with Git</div>
+      <h1>Three versions of Star Blaster<span class="dot">.</span></h1>
+      <p>Each version is its own Git commit, and each one builds on the version before it. The screenshots come from running every version in Pygame.</p>
+    </div>
+
+    <table class="cmp">
+      <tr><th>Feature</th><th>v1</th><th>v2</th><th>v3</th></tr>
+      <tr><td>Move, shoot, enemies, extra-life power-up</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Saved high score</td><td>–</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Pause key (P)</td><td>–</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Moving starfield background</td><td>–</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Tank enemy: 2 hits, zigzags, 25 points</td><td>–</td><td>–</td><td>✓</td></tr>
+      <tr><td>Shield power-up: 5 s protection</td><td>–</td><td>–</td><td>✓</td></tr>
+      <tr><td>Number of classes</td><td>5</td><td>5</td><td>7</td></tr>
+    </table>
+
+    <section class="ver">
+      <img src="images/star-blaster-v1.png" alt="Star Blaster version 1: blue ship, red enemies, yellow bullets and a green power-up on a black background" loading="lazy">
+      <div>
+        <div class="eyebrow">Version 1</div>
+        <h2>The original game</h2>
+        <p>The game as I first wrote it: a ship that moves left and right and shoots enemies falling from the top. Green circles give an extra life, and the game speeds up every 100 points.</p>
+        <div class="meta"><span class="chip">commit <b>b9da00a</b></span><span class="chip">5 classes</span></div>
+        <div class="links">
+          <a href="projects/star-blaster/version1.py" download>Download version1.py ↓</a>
+          <a href="https://github.com/yassinattia76-dot/yassinattia76-dot.github.io/blob/main/projects/star-blaster/version1.py">View on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ver">
+      <img src="images/star-blaster-v2.png" alt="Star Blaster version 2 with a starfield background and a Best score in the top right" loading="lazy">
+      <div>
+        <div class="eyebrow">Version 2</div>
+        <h2>High score, pause and stars</h2>
+        <ul>
+          <li>The best score is saved to <code>highscore.txt</code> and shown at the top right, so it survives closing the game.</li>
+          <li><kbd>P</kbd> pauses and resumes the game.</li>
+          <li>70 stars scroll down at three speeds to give a feeling of depth.</li>
+        </ul>
+        <div class="meta"><span class="chip">commit <b>2990947</b></span><span class="chip">+47 lines</span></div>
+        <div class="links">
+          <a href="projects/star-blaster/version2.py" download>Download version2.py ↓</a>
+          <a href="https://github.com/yassinattia76-dot/yassinattia76-dot.github.io/blob/main/projects/star-blaster/version2.py">View on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ver">
+      <img src="images/star-blaster-v3.png" alt="Star Blaster version 3 with a damaged tank enemy, a shield power-up and the player's shield ring" loading="lazy">
+      <div>
+        <div class="eyebrow">Version 3</div>
+        <h2>Tank enemies and a shield</h2>
+        <ul>
+          <li><code>TankEnemy</code> inherits from <code>Enemy</code>. From level 2, one enemy in four is a tank: bigger, moves in a zigzag, turns from orange to red after the first hit, and is worth 25 points.</li>
+          <li><code>ShieldPowerUp</code> inherits from <code>PowerUp</code> and overrides <code>apply()</code>. It protects the ship from crashes for 5 seconds, shown as a cyan ring.</li>
+          <li>Enemies now have hit points through a new <code>hit()</code> method, so the collision code works for both enemy types.</li>
+        </ul>
+        <div class="meta"><span class="chip">commit <b>a97240f</b></span><span class="chip">+66 lines</span><span class="chip">7 classes</span></div>
+        <div class="links">
+          <a href="projects/star-blaster/version3.py" download>Download version3.py ↓</a>
+          <a href="https://github.com/yassinattia76-dot/yassinattia76-dot.github.io/blob/main/projects/star-blaster/version3.py">View on GitHub ↗</a>
+          <a href="https://github.com/yassinattia76-dot/yassinattia76-dot.github.io/commits/main/projects/star-blaster">Git history ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Yassin Ahmed · Matr. 100008373</span>
+      <span>SRH Berlin · Applied Mechatronics</span>
+    </div>
+  </footer>
+</body>
+</html>

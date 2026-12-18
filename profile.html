@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile · Yassin Ahmed</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .prof { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; }
+    .avatar {
+      width: 100%; aspect-ratio: 1; border-radius: 22px; background: var(--navy);
+      display: grid; place-items: center; color: #fff; font-size: 84px; font-weight: 800; letter-spacing: -2px;
+    }
+    .avatar span { color: var(--gold); }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .skills span { font-family: var(--mono); font-size: 13px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 5px 12px; }
+    .prof h2 { font-size: 26px; margin: 34px 0 12px; }
+    .prof h2:first-child { margin-top: 0; }
+    .prof p, .prof li { color: var(--muted); font-size: 16px; }
+    .prof ul { padding-left: 18px; }
+    .prof li { margin-bottom: 8px; }
+    @media (max-width: 860px) { .prof { grid-template-columns: 1fr; } .avatar { max-width: 220px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">YA<span>.</span></a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="game.html">Pygame</a>
+        <a href="line.html">Production line</a>
+        <a href="versions.html">Versions</a>
+        <a href="homework.html">Homework</a>
+        <a class="active" href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">About me</div>
+      <h1>Yassin Ahmed<span class="dot">.</span></h1>
+      <p>Applied Mechatronics student at SRH Berlin.</p>
+    </div>
+
+    <div class="prof">
+      <div>
+        <div class="avatar">YA<span>.</span></div>
+        <div class="facts" style="grid-template-columns:1fr;margin-top:16px">
+          <div class="fact"><div class="eyebrow">University</div><div>SRH Berlin</div></div>
+          <div class="fact"><div class="eyebrow">Program</div><div>Applied Mechatronics</div></div>
+          <div class="fact"><div class="eyebrow">Matriculation no.</div><div>100008373</div></div>
+          <div class="fact"><div class="eyebrow">GitHub</div><div><a href="https://github.com/yassinattia76-dot">yassinattia76-dot</a></div></div>
+        </div>
+      </div>
+
+      <div>
+        <h2>Who I am</h2>
+        <p>I study Applied Mechatronics, where mechanics, electronics and software meet. In Advanced Programming I write software that controls and monitors moving systems, from a Pygame space shooter to a simulated production line with quality checks and OEE.</p>
+
+        <h2>Skills from this course</h2>
+        <div class="skills">
+          <span>Python</span><span>Object-oriented programming</span><span>Pygame</span>
+          <span>JavaScript</span><span>HTML &amp; CSS</span><span>Git &amp; GitHub</span>
+          <span>Merge conflicts</span><span>InfluxDB</span><span>Grafana</span><span>OEE</span>
+        </div>
+
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="game.html">Star Blaster</a>: a 2D space shooter in Python and Pygame with five custom classes, now in <a href="versions.html">three versions</a>.</li>
+          <li><a href="line.html">Gold ring production line</a>: a simulation with three part lanes, quality gates, buffers, assembly, inspection and live OEE.</li>
+          <li><a href="homework.html#monitoring">Ring line monitoring</a>: Python sends line data to InfluxDB, shown on a six-panel Grafana dashboard.</li>
+        </ul>
+
+        <h2>Future projects</h2>
+        <ul>
+          <li>Run the Grafana dashboard live with Docker and add a screenshot.</li>
+          <li>Connect the ring line simulation to real hardware, such as a Raspberry Pi with sensors.</li>
+          <li>Add more Star Blaster versions, for example a boss enemy and sound effects.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Yassin Ahmed · Matr. 100008373</span>
+      <span>SRH Berlin · Applied Mechatronics</span>
+    </div>
+  </footer>
+</body>
+</html>

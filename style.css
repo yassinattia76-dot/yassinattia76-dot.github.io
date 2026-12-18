@@ -155,7 +155,9 @@ pre.code {
 
 @media (max-width: 860px) {
   .hero, .cards, .about, .two-col { grid-template-columns: 1fr; }
-  .nav { gap: 16px; }
+  .site-header .wrap { height: auto; padding-top: 10px; padding-bottom: 10px; gap: 14px; }
+  .nav { gap: 6px 14px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav a { font-size: 13px; }
   .row { grid-template-columns: 1fr auto; }
   .row .eyebrow { grid-column: 1 / -1; }
 }

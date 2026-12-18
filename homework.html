@@ -38,7 +38,9 @@
         <a href="index.html">Home</a>
         <a href="game.html">Pygame</a>
         <a href="line.html">Production line</a>
+        <a href="versions.html">Versions</a>
         <a class="active" href="homework.html">Homework</a>
+        <a href="profile.html">Profile</a>
       </nav>
     </div>
   </header>
@@ -47,14 +49,47 @@
     <div class="page-head">
       <div class="eyebrow">Advanced Programming / 2026</div>
       <h1>Coursework<span class="dot">.</span></h1>
-      <p>Three weekly assignments, all built around my gold ring production line.</p>
+      <p>Five weekly assignments, built around my own Star Blaster game and gold ring production line.</p>
     </div>
 
     <div class="list" style="margin-bottom:20px">
+      <a class="row" href="#portfolio"><div class="eyebrow">Week 01</div><div><h3>Project portfolio</h3><p>This website and a short, recruiter-friendly description of Star Blaster.</p></div><span>↓</span></a>
+      <a class="row" href="#versions"><div class="eyebrow">Week 02</div><div><h3>Game versions and profile</h3><p>Three Star Blaster versions saved with Git, with screenshots and a profile page.</p></div><span>↓</span></a>
       <a class="row" href="#merge"><div class="eyebrow">Week 04</div><div><h3>Git branches and merge conflicts</h3><p>Two real merges: a ring spec and a pancake recipe, plus restoring a deleted file.</p></div><span>↓</span></a>
       <a class="row" href="#monitoring"><div class="eyebrow">Week 05</div><div><h3>Industrial monitoring with Grafana</h3><p>Python → InfluxDB → Grafana, with six dashboard panels.</p></div><span>↓</span></a>
       <a class="row" href="#product"><div class="eyebrow">Week 06</div><div><h3>Define a product</h3><p>The gold ring: components, process steps and quality checks.</p></div><span>↓</span></a>
     </div>
+
+    <!-- WEEK 01 -->
+    <section class="hw" id="portfolio">
+      <div class="eyebrow"><b>Week 01</b> / Project portfolio</div>
+      <h2>Portfolio and project description</h2>
+      <p class="intro">I built this website as my portfolio and wrote a short description of my Pygame project for recruiters.</p>
+      <div class="note" style="margin-top:22px;max-width:760px">
+        <div class="eyebrow">Project description</div>
+        <h3 style="margin:8px 0 10px">Star Blaster: 2D space shooter in Python</h3>
+        <p style="margin:0 0 12px">I designed and built an arcade space shooter in Python with Pygame. The code is organized into five classes (Player, Bullet, Enemy, PowerUp and GameManager) that handle movement, rectangle collision detection, scoring and a difficulty curve that speeds up every 100 points. It runs at a steady 60 FPS and draws everything with shapes, so it needs no image files.</p>
+        <p style="margin:0"><b>Skills:</b> Python, object-oriented design, game loops, collision detection, Git. I also ported it to JavaScript so it can be <a href="game.html">played in the browser</a>.</p>
+      </div>
+      <div class="links"><a href="index.html">Portfolio home →</a><a href="game.html">Star Blaster page →</a></div>
+    </section>
+
+    <!-- WEEK 02 -->
+    <section class="hw" id="versions">
+      <div class="eyebrow"><b>Week 02</b> / Game versions and profile</div>
+      <h2>Three game versions with Git</h2>
+      <p class="intro">I saved three versions of Star Blaster as separate Git commits. Version 1 is the original. Version 2 adds a saved high score, a pause key and a starfield. Version 3 adds a tank enemy and a shield power-up, using inheritance. I also added screenshots and a profile page.</p>
+      <div class="grid3">
+        <a class="comp" href="versions.html" style="text-decoration:none"><img src="images/star-blaster-v1.png" alt="Star Blaster version 1 screenshot" style="border-radius:8px;margin-bottom:10px" loading="lazy"><div class="eyebrow">Version 1</div><h3>Original game</h3></a>
+        <a class="comp" href="versions.html" style="text-decoration:none"><img src="images/star-blaster-v2.png" alt="Star Blaster version 2 screenshot" style="border-radius:8px;margin-bottom:10px" loading="lazy"><div class="eyebrow">Version 2</div><h3>High score, pause, stars</h3></a>
+        <a class="comp" href="versions.html" style="text-decoration:none"><img src="images/star-blaster-v3.png" alt="Star Blaster version 3 screenshot" style="border-radius:8px;margin-bottom:10px" loading="lazy"><div class="eyebrow">Version 3</div><h3>Tank enemy and shield</h3></a>
+      </div>
+      <div class="links">
+        <a href="versions.html">Compare the versions →</a>
+        <a href="profile.html">My profile →</a>
+        <a href="https://github.com/yassinattia76-dot/yassinattia76-dot.github.io/commits/main/projects/star-blaster">Git history ↗</a>
+      </div>
+    </section>
 
     <!-- WEEK 04 -->
     <section class="hw" id="merge">
