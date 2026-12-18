@@ -1,0 +1,6 @@
+*   108308a Merge vegan: keep chocolate chips, use vegan ingredients
+|\  
+| * 30751ce Vegan: oat milk and flax egg
+* | 443f279 Add chocolate chips
+|/  
+* 36971fb Basic pancake recipe

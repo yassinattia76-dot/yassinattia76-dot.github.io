@@ -1,0 +1,6 @@
+*   67d56a6 Merge ring-qc: keep mirror finish and stone hold test
+|\  
+| * b51dc73 Add stone hold test and loupe check
+* | a69c667 Change finish to mirror polish
+|/  
+* 4c251c3 Ring spec baseline

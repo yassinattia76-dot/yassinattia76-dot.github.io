@@ -1,0 +1,29 @@
+# Local demo stack for the gold ring line monitor.
+# Credentials below are for a local, throw-away setup only.
+services:
+  influxdb:
+    image: influxdb:2.7
+    ports: ["8086:8086"]
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: change-me-locally
+      DOCKER_INFLUXDB_INIT_ORG: srh
+      DOCKER_INFLUXDB_INIT_BUCKET: ringline
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ringline-local-dev-token
+    volumes: [influx-data:/var/lib/influxdb2]
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    ports: ["3000:3000"]
+    depends_on: [influxdb]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ./grafana/datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml
+      - ./grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml
+      - ./ring-line-dashboard.json:/var/lib/grafana/dashboards/ring-line-dashboard.json
+
+volumes:
+  influx-data:

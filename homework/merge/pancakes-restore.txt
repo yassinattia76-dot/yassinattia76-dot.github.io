@@ -1,0 +1,5 @@
+$ git status --short (after deleting)
+ D pancakes.txt
+$ git restore pancakes.txt
+$ git status --short (after restore)
+(clean: file is back)

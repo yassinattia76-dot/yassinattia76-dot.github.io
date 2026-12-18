@@ -1,0 +1,10 @@
+Product: Gold ring
+Band: 18k yellow gold, 2 mm wide
+<<<<<<< HEAD
+Finish: mirror polish with brushed inner band
+Quality check: visual inspection
+=======
+Finish: plain polish, checked under 10x loupe
+Quality check: visual inspection + stone hold test (5 N pull)
+>>>>>>> ring-qc
+Packaging: velvet box

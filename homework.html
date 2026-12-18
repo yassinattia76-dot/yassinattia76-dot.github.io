@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly homework · Yassin Ahmed</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hw { padding: 52px 0; border-top: 1px solid var(--line); scroll-margin-top: 70px; }
+    .hw h2 { margin: 12px 0 14px; }
+    .hw > p, .hw .intro { color: var(--muted); font-size: 17px; max-width: 720px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 22px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+    .label { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+    pre.code { max-height: 320px; }
+    .links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; font-size: 15px; }
+    .links a { color: var(--ink); text-decoration-color: var(--gold); text-underline-offset: 4px; }
+    .status-tag { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 20px; margin-right: 6px; }
+    .done { background: #e2f4ea; color: #1f6b48; } .todo { background: #fbeed3; color: #8a5a00; }
+    .comp { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+    .comp h3 { font-size: 17px; margin: 10px 0 6px; }
+    .comp p { margin: 0; color: var(--muted); font-size: 14px; }
+    .comp .spec { font-family: var(--mono); font-size: 12px; color: var(--gold); margin-top: 8px; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; font-family: var(--mono); font-size: 13px; }
+    .flow span { background: var(--navy); color: #fff; padding: 8px 12px; border-radius: 8px; }
+    .flow i { color: var(--gold); font-style: normal; }
+    table.qc { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; background: var(--paper); border-radius: 12px; overflow: hidden; }
+    table.qc th, table.qc td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    table.qc th { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: #fbfaf6; }
+    @media (max-width: 860px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">YA<span>.</span></a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="game.html">Pygame</a>
+        <a href="line.html">Production line</a>
+        <a class="active" href="homework.html">Homework</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">Advanced Programming / 2026</div>
+      <h1>Coursework<span class="dot">.</span></h1>
+      <p>Three weekly assignments, all built around my gold ring production line.</p>
+    </div>
+
+    <div class="list" style="margin-bottom:20px">
+      <a class="row" href="#merge"><div class="eyebrow">Week 04</div><div><h3>Git branches and merge conflicts</h3><p>Two real merges: a ring spec and a pancake recipe, plus restoring a deleted file.</p></div><span>↓</span></a>
+      <a class="row" href="#monitoring"><div class="eyebrow">Week 05</div><div><h3>Industrial monitoring with Grafana</h3><p>Python → InfluxDB → Grafana, with six dashboard panels.</p></div><span>↓</span></a>
+      <a class="row" href="#product"><div class="eyebrow">Week 06</div><div><h3>Define a product</h3><p>The gold ring: components, process steps and quality checks.</p></div><span>↓</span></a>
+    </div>
+
+    <!-- WEEK 04 -->
+    <section class="hw" id="merge">
+      <div class="eyebrow"><b>Week 04</b> / Version control</div>
+      <h2>Git branches and merge conflicts</h2>
+      <p class="intro">Two branches changed the same lines of a file. Git could not merge them on its own, so I resolved each conflict by hand and kept the useful change from each side.</p>
+
+      <h3 style="margin-top:30px">1 · Gold ring spec</h3>
+      <p class="intro" style="font-size:15px"><code>ring-finish</code> changed the polish. <code>ring-qc</code> added a loupe check and a stone hold test on the same lines. The merge keeps both.</p>
+      <div class="grid2">
+        <div><p class="label">Conflict</p><pre class="code">Product: Gold ring
+Band: 18k yellow gold, 2 mm wide
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Finish: mirror polish with brushed inner band
+Quality check: visual inspection
+=======
+Finish: plain polish, checked under 10x loupe
+Quality check: visual inspection + stone hold test (5 N pull)
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; ring-qc
+Packaging: velvet box</pre></div>
+        <div><p class="label">Resolved ring.txt</p><pre class="code">Product: Gold ring
+Band: 18k yellow gold, 2 mm wide
+Finish: mirror polish with brushed inner band, checked under 10x loupe
+Quality check: visual inspection + stone hold test (5 N pull)
+Packaging: velvet box</pre></div>
+      </div>
+      <p class="label" style="margin-top:18px">git log --graph --oneline --all</p>
+      <pre class="code">*   67d56a6 Merge ring-qc: keep mirror finish and stone hold test
+|\  
+| * b51dc73 Add stone hold test and loupe check
+* | a69c667 Change finish to mirror polish
+|/  
+* 4c251c3 Ring spec baseline</pre>
+
+      <h3 style="margin-top:36px">2 · Pancake recipe</h3>
+      <p class="intro" style="font-size:15px"><code>master</code> added chocolate chips. A <code>vegan</code> branch replaced the milk and egg. The merged recipe is vegan and keeps the chocolate (dairy-free). Then I deleted <code>pancakes.txt</code> and got it back with <code>git restore</code>.</p>
+      <div class="grid2">
+        <div><p class="label">Conflict</p><pre class="code">Pancakes (4 servings)
+- 200 g flour
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+- 300 ml milk
+- 1 egg
+- 50 g chocolate chips
+=======
+- 300 ml oat milk
+- 1 tbsp ground flax + 3 tbsp water
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; vegan
+- 1 tbsp sugar
+- 1 pinch salt</pre></div>
+        <div><p class="label">Resolved pancakes.txt</p><pre class="code">Pancakes (4 servings, vegan)
+- 200 g flour
+- 300 ml oat milk
+- 1 tbsp ground flax + 3 tbsp water
+- 50 g dark chocolate chips (dairy-free)
+- 1 tbsp sugar
+- 1 pinch salt</pre></div>
+      </div>
+      <div class="grid2">
+        <div><p class="label">git log --graph --oneline --all</p><pre class="code">*   108308a Merge vegan: keep chocolate chips, use vegan ingredients
+|\  
+| * 30751ce Vegan: oat milk and flax egg
+* | 443f279 Add chocolate chips
+|/  
+* 36971fb Basic pancake recipe</pre></div>
+        <div><p class="label">Delete and restore</p><pre class="code">$ git status --short (after deleting)
+ D pancakes.txt
+$ git restore pancakes.txt
+$ git status --short (after restore)
+(clean: file is back)</pre></div>
+      </div>
+      <div class="links">
+        <a href="homework/merge/ring.txt">ring.txt ↗</a>
+        <a href="homework/merge/pancakes.txt">pancakes.txt ↗</a>
+        <a href="homework/merge/ring-log.txt">ring merge log ↗</a>
+        <a href="homework/merge/pancakes-log.txt">pancake merge log ↗</a>
+      </div>
+    </section>
+
+    <!-- WEEK 05 -->
+    <section class="hw" id="monitoring">
+      <div class="eyebrow"><b>Week 05</b> / Industrial monitoring</div>
+      <h2>Monitoring the ring line with Grafana</h2>
+      <p class="intro">A Python script simulates the gold ring line and samples it once per second. Each sample goes to InfluxDB, and Grafana queries it with Flux.</p>
+      <div class="flow"><span>ring_line_monitor.py</span><i>→ 1 sample/s →</i><span>InfluxDB 2.7</span><i>→ Flux →</i><span>Grafana dashboard</span></div>
+
+      <div class="grid3">
+        <div class="comp"><div class="eyebrow">Panel 1</div><h3>Furnace temperature</h3><p>Time series in °C, green while above 900 °C.</p></div>
+        <div class="comp"><div class="eyebrow">Panel 2</div><h3>Machine state</h3><p>Timeline of running, stopped and fault.</p></div>
+        <div class="comp"><div class="eyebrow">Panel 3</div><h3>Rings packed</h3><p>Stat showing the latest packed count.</p></div>
+        <div class="comp"><div class="eyebrow">Panel 4</div><h3>Production and rejects</h3><p>Rings built, rejected and packed over time.</p></div>
+        <div class="comp"><div class="eyebrow">Panel 5</div><h3>OEE</h3><p>Gauges for OEE, availability, performance and quality.</p></div>
+        <div class="comp"><div class="eyebrow">Panel 6</div><h3>Time by state</h3><p>Donut chart of seconds spent in each state.</p></div>
+      </div>
+
+      <p class="label" style="margin-top:24px">Sample output · python ring_line_monitor.py --dry-run</p>
+      <pre class="code">ring_line,line=L01 furnace_temp=182.1,state_code=1i,state=&quot;running&quot;,parts_made=3i,rejected=0i,built=0i,packed=0i,availability=1.0000,performance=0.0000,quality=0.0000,oee=0.0000 1797589092638114900
+ring_line,line=L01 furnace_temp=315.7,state_code=1i,state=&quot;running&quot;,parts_made=6i,rejected=0i,built=1i,packed=1i,availability=1.0000,performance=1.0000,quality=1.0000,oee=1.0000 1797589092638151000
+ring_line,line=L01 furnace_temp=430.7,state_code=1i,state=&quot;running&quot;,parts_made=9i,rejected=0i,built=1i,packed=1i,availability=1.0000,performance=0.6667,quality=1.0000,oee=0.6667 1797589092638170100
+ring_line,line=L01 furnace_temp=527.9,state_code=1i,state=&quot;running&quot;,parts_made=12i,rejected=0i,built=2i,packed=2i,availability=1.0000,performance=1.0000,quality=1.0000,oee=1.0000 1797589092638180100
+ring_line,line=L01 furnace_temp=610.0,state_code=1i,state=&quot;running&quot;,parts_made=15i,rejected=0i,built=2i,packed=2i,availability=1.0000,performance=0.8000,quality=1.0000,oee=0.8000 1797589092638185600</pre>
+
+      <p style="margin-top:18px">
+        <span class="status-tag done">Done</span> Script tested in dry-run mode. Dashboard JSON is valid with 6 panels.<br>
+        <span class="status-tag todo" style="margin-top:8px">To do</span> Live test with Docker and a Grafana screenshot.
+      </p>
+      <div class="links">
+        <a href="homework/monitoring/ring_line_monitor.py" download>ring_line_monitor.py ↓</a>
+        <a href="homework/monitoring/ring-line-dashboard.json">Dashboard JSON ↗</a>
+        <a href="homework/monitoring/docker-compose.yml">docker-compose.yml ↗</a>
+        <a href="homework/monitoring/SETUP.md">Setup guide ↗</a>
+      </div>
+    </section>
+
+    <!-- WEEK 06 -->
+    <section class="hw" id="product">
+      <div class="eyebrow"><b>Week 06</b> / Product definition</div>
+      <h2>Define a product: the gold ring</h2>
+      <p class="intro">An 18k gold solitaire ring made of three parts. Each part has its own lane, so a bad part can be replaced without throwing away the good parts already waiting in the other buffers.</p>
+
+      <div class="grid3">
+        <div class="comp">
+          <svg viewBox="0 0 60 40" width="60" height="40" aria-hidden="true"><ellipse cx="30" cy="22" rx="22" ry="10" fill="none" stroke="#c9971c" stroke-width="5"/></svg>
+          <h3>Band</h3><p>The round part that goes around the finger. Cast, then sized.</p>
+          <div class="spec">18k yellow gold · 2 mm · sizes 48–64</div>
+        </div>
+        <div class="comp">
+          <svg viewBox="0 0 60 40" width="60" height="40" aria-hidden="true"><path d="M14 18 h32 l-6 14 h-20 z" fill="#c9971c"/><path d="M16 18 l-3 -10 M44 18 l3 -10 M25 18 l-1 -9 M35 18 l1 -9" stroke="#16202e" stroke-width="2"/></svg>
+          <h3>Head</h3><p>Four-prong setting soldered to the top of the band. Holds the stone.</p>
+          <div class="spec">18k gold · 4 prongs · 6 mm seat</div>
+        </div>
+        <div class="comp">
+          <svg viewBox="0 0 60 40" width="60" height="40" aria-hidden="true"><polygon points="20,8 40,8 48,16 30,36 12,16" fill="#eaf4ff" stroke="#16202e" stroke-width="2"/></svg>
+          <h3>Stone</h3><p>Round brilliant-cut stone set into the head.</p>
+          <div class="spec">Cubic zirconia · 6 mm · round cut</div>
+        </div>
+      </div>
+
+      <p class="label" style="margin-top:28px">Process</p>
+      <div class="flow" style="margin-top:0">
+        <span>Cast band</span><i>+</i><span>Make head</span><i>+</i><span>Cut stone</span><i>→</i>
+        <span>QC gates</span><i>→</i><span>Buffers (5)</span><i>→</i><span>Solder + set</span><i>→</i><span>Inspection</span><i>→</i><span>Polish + pack</span>
+      </div>
+
+      <p class="label" style="margin-top:28px">Quality checks</p>
+      <table class="qc">
+        <tr><th>Where</th><th>Check</th><th>Rejects</th></tr>
+        <tr><td>Band QC gate</td><td>Visual + size gauge</td><td>Porosity, wrong size</td></tr>
+        <tr><td>Head QC gate</td><td>Prong count and seat diameter</td><td>Bent or missing prong</td></tr>
+        <tr><td>Stone QC gate</td><td>Diameter and chip check</td><td>Chipped or wrong-size stone</td></tr>
+        <tr><td>Final inspection</td><td>10× loupe, 5 N stone hold test, solder joint</td><td>Loose stone, weak solder, scratches</td></tr>
+        <tr><td>Packaging</td><td>Count and box label</td><td>Missing ring or wrong size label</td></tr>
+      </table>
+      <div class="links"><a href="line.html">Open the production line simulation →</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Yassin Ahmed · Matr. 100008373</span>
+      <span>SRH Berlin · Applied Mechatronics</span>
+    </div>
+  </footer>
+</body>
+</html>
