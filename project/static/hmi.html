@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HMI · Gold ring line L01</title>
+  <style>
+    :root {
+      --bg: #0e1422; --panel: #121a2b; --panel2: #1b2640; --line: #2a3756; --text: #e8ecf4; --muted: #8f9bb5;
+      --gold: #e7c25a; --ok: #58d39a; --warn: #f2b84b; --bad: #ff6b5a; --blue: #8fb8ff;
+      --mono: Consolas, "JetBrains Mono", monospace; --sans: "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 18px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+    h1 { font-size: 20px; margin: 0; }
+    h1 small { color: var(--muted); font-weight: 400; font-family: var(--mono); font-size: 13px; margin-left: 8px; }
+    .status { display: flex; gap: 18px; align-items: center; font-family: var(--mono); font-size: 13px; flex-wrap: wrap; }
+    .lamp { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; padding: 6px 12px; border-radius: 20px; background: var(--panel2); }
+    .lamp i { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); box-shadow: 0 0 10px currentColor; }
+    .muted { color: var(--muted); }
+    .banner { display: none; background: #4a1a17; border: 1px solid var(--bad); color: #ffd0c9; border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; font-weight: 600; }
+    .banner.show { display: block; }
+    .toast { min-height: 20px; font-family: var(--mono); font-size: 13px; color: var(--warn); margin: 6px 0 10px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button { font-family: var(--mono); font-size: 14px; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 10px 16px; cursor: pointer; }
+    button:hover:not(:disabled) { border-color: #5d6b8c; }
+    button:disabled { opacity: .4; cursor: not-allowed; }
+    button.start { background: #1f6b48; border-color: var(--ok); }
+    button.stop { background: #5a4313; border-color: var(--warn); }
+    button.fault { color: #ffb4a8; border-color: #8a3b33; }
+    label { font-family: var(--mono); font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+    input, select { font-family: var(--mono); font-size: 13px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 7px; width: 64px; }
+    select { width: auto; }
+    details { margin-top: 12px; font-family: var(--mono); font-size: 12px; }
+    details summary { color: var(--gold); cursor: pointer; }
+    .settings { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; padding-top: 12px; }
+    .progress { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 13px; margin-top: 14px; }
+    .bar { flex: 1; height: 8px; background: var(--panel2); border-radius: 4px; overflow: hidden; }
+    .bar div { height: 100%; background: var(--gold); width: 0; transition: width .3s; }
+    .line { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; }
+    .lane { display: grid; grid-template-columns: 70px 1fr 54px 150px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); font-family: var(--mono); font-size: 13px; }
+    .lane:last-child { border-bottom: 0; }
+    .lane b { font-size: 14px; }
+    .conv { height: 22px; background: var(--panel2); border-radius: 11px; display: flex; align-items: center; gap: 6px; padding: 0 10px; position: relative; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+    .qc { text-align: center; padding: 3px 0; border-radius: 6px; background: var(--panel2); font-size: 11px; }
+    .qc.flash { background: var(--bad); color: #fff; }
+    .slots { display: flex; gap: 4px; }
+    .slot { width: 20px; height: 20px; border-radius: 5px; border: 1px solid #3f4d6e; }
+    .slot.full { background: var(--gold); border-color: var(--gold); }
+    .lane .sub { grid-column: 2 / -1; color: var(--muted); font-size: 11px; margin-top: -4px; }
+    .tag { font-size: 10px; padding: 2px 7px; border-radius: 10px; background: #5a4313; color: var(--warn); margin-left: 6px; }
+    .stations { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .station { background: var(--panel2); border-radius: 12px; padding: 12px; font-family: var(--mono); font-size: 13px; border: 1px solid transparent; }
+    .station.active { border-color: var(--gold); }
+    .station .k { font-size: 10px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+    .station .v { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    .station .mini { height: 4px; background: var(--line); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+    .station .mini div { height: 100%; background: var(--gold); width: 0; }
+    .kpis { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+    .kpi { background: var(--panel2); border-radius: 10px; padding: 12px; }
+    .kpi .k { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .kpi .v { font-size: 22px; font-weight: 750; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi.oee { background: #3a2f12; } .kpi.oee .v { color: var(--gold); }
+    .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+    h2 { font-size: 13px; font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 11px; }
+    td.reason { color: #ffb4a8; }
+    .scroll { max-height: 290px; overflow: auto; }
+    ul.log { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 12.5px; }
+    ul.log li { padding: 4px 0; border-bottom: 1px solid #1e2a44; }
+    ul.log li span { color: #5d6b8c; margin-right: 8px; }
+    ul.log li.bad { color: #ff8f80; } ul.log li.warn { color: var(--warn); } ul.log li.ok { color: #7ee0b0; }
+    .offline { display: none; text-align: center; padding: 40px; color: var(--bad); font-family: var(--mono); }
+    @media (max-width: 960px) { .line, .cols { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(4, 1fr); } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Gold ring production line <small>L01 · HMI · Python backend</small></h1>
+    <div class="status">
+      <span class="lamp" id="lamp"><i></i><span id="state">—</span></span>
+      <span>Furnace <b id="temp">—</b></span>
+      <span class="muted">t = <span id="time">0</span> s</span>
+      <span class="muted">InfluxDB: <b id="db">—</b></span>
+    </div>
+  </header>
+
+  <div class="banner" id="banner"></div>
+  <div class="offline" id="offline">Backend not reachable. Start it with <b>python server.py</b>.</div>
+
+  <div class="card">
+    <div class="controls">
+      <button class="start" id="b-start">▶ Start</button>
+      <button class="stop" id="b-stop">■ Stop</button>
+      <button id="b-reset">↺ Reset</button>
+      <button class="fault" id="b-fault">⚠ Simulate fault</button>
+      <button id="b-clear">✓ Clear fault</button>
+      <label style="margin-left:auto">Speed
+        <select id="speed"><option>1</option><option selected>2</option><option>4</option><option>8</option></select>
+      </label>
+    </div>
+    <details>
+      <summary>Batch settings (applied on Reset)</summary>
+      <div class="settings">
+        <label>Target rings <input id="s-target" type="number" min="1" max="1000" value="30"></label>
+        <label>Band defects % <input id="s-band" type="number" min="0" max="100" value="5"></label>
+        <label>Head defects % <input id="s-head" type="number" min="0" max="100" value="7"></label>
+        <label>Stone defects % <input id="s-stone" type="number" min="0" max="100" value="10"></label>
+        <label>Box defects % <input id="s-box" type="number" min="0" max="100" value="4"></label>
+        <label><input id="s-faults" type="checkbox" style="width:auto"> Random machine faults</label>
+      </div>
+    </details>
+    <div class="toast" id="toast"></div>
+    <div class="progress"><span id="progress-text">0 / 30 rings packed</span><div class="bar"><div id="bar"></div></div></div>
+  </div>
+
+  <div class="line">
+    <div class="card">
+      <h2>Component lanes → QC gate → buffer</h2>
+      <div id="lanes"></div>
+    </div>
+    <div class="card">
+      <h2>Stations</h2>
+      <div class="stations">
+        <div class="station" id="st-asm"><div class="k">Assembly · solder + set</div><div class="v" id="asm-ring">idle</div><div class="mini"><div id="asm-bar"></div></div></div>
+        <div class="station" id="st-insp"><div class="k">Inspection · loupe + hold test</div><div class="v"><span id="insp-q">0</span> <span class="muted" style="font-size:12px">in queue</span></div></div>
+        <div class="station" id="st-pack"><div class="k">Packaging · ring + box</div><div class="v"><span id="pack-q">0</span> <span class="muted" style="font-size:12px">in queue</span></div></div>
+        <div class="station"><div class="k">Packed (good)</div><div class="v" style="color:var(--ok)" id="packed">0</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kpis">
+      <div class="kpi"><div class="k">Parts made</div><div class="v" id="k-made">0</div></div>
+      <div class="kpi"><div class="k">Parts rejected</div><div class="v" id="k-prej">0</div></div>
+      <div class="kpi"><div class="k">Rings built</div><div class="v" id="k-built">0</div></div>
+      <div class="kpi"><div class="k">Rings rejected</div><div class="v" id="k-rrej">0</div></div>
+      <div class="kpi"><div class="k">Availability</div><div class="v" id="k-a">0%</div></div>
+      <div class="kpi"><div class="k">Performance</div><div class="v" id="k-p">0%</div></div>
+      <div class="kpi"><div class="k">Quality</div><div class="v" id="k-q">0%</div></div>
+      <div class="kpi oee"><div class="k">OEE</div><div class="v" id="k-oee">0%</div></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h2>Defective items: why they were rejected</h2>
+      <div class="scroll"><table><thead><tr><th>Time</th><th>Item</th><th>Station</th><th>Reason</th></tr></thead><tbody id="rejects"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>Event log</h2>
+      <div class="scroll"><ul class="log" id="log"></ul></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const pct = v => (v * 100).toFixed(1) + "%";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const COLORS = { IDLE: "#8f9bb5", RUNNING: "#58d39a", STOPPED: "#f2b84b", FAULT: "#ff6b5a", COMPLETE: "#e7c25a" };
+let lastRejects = {};
+
+async function api(cmd, body) {
+  try {
+    const r = await fetch("/api/" + cmd, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+    const j = await r.json();
+    $("toast").textContent = j.ok ? "" : "⚠ " + j.message;
+  } catch { $("toast").textContent = "⚠ Backend not reachable"; }
+  refresh();
+}
+
+$("b-start").onclick = () => api("start");
+$("b-stop").onclick = () => api("stop");
+$("b-fault").onclick = () => api("fault");
+$("b-clear").onclick = () => api("clear");
+$("speed").onchange = e => api("speed", { speed: Number(e.target.value) });
+$("b-reset").onclick = () => api("reset", {
+  target: Number($("s-target").value),
+  defect_rates: Object.fromEntries(["band", "head", "stone", "box"].map(k => [k, Number($("s-" + k).value) / 100])),
+  fault_rate: $("s-faults").checked ? 0.01 : 0,
+});
+
+function render(s) {
+  $("offline").style.display = "none";
+  $("state").textContent = s.state;
+  $("lamp").style.color = COLORS[s.state];
+  $("lamp").querySelector("i").style.background = COLORS[s.state];
+  $("temp").textContent = s.temperature.toFixed(0) + " °C";
+  $("temp").style.color = s.temperature > 1150 ? "var(--bad)" : s.temperature > 900 ? "var(--gold)" : "";
+  $("time").textContent = s.time.toFixed(0);
+  $("db").textContent = s.database;
+  $("db").style.color = s.database === "connected" ? "var(--ok)" : "var(--muted)";
+  if (document.activeElement !== $("speed")) $("speed").value = String(s.speed);
+
+  const b = $("banner");
+  b.classList.toggle("show", s.state === "FAULT");
+  if (s.state === "FAULT") b.textContent = `⚠ MACHINE FAULT: ${s.fault}. Production halted. Press "Clear fault", then "Start".`;
+
+  $("b-start").disabled = !["IDLE", "STOPPED"].includes(s.state);
+  $("b-stop").disabled = s.state !== "RUNNING";
+  $("b-fault").disabled = ["FAULT", "COMPLETE"].includes(s.state);
+  $("b-clear").disabled = s.state !== "FAULT";
+
+  const c = s.counters, k = s.kpis;
+  $("progress-text").textContent = `${c.packed} / ${s.target} rings packed`;
+  $("bar").style.width = Math.min(100, c.packed / s.target * 100) + "%";
+
+  $("lanes").innerHTML = Object.entries(s.lanes).map(([key, l]) => {
+    const prev = lastRejects[key] ?? l.qc_rejected;
+    const flash = l.qc_rejected > prev ? " flash" : "";
+    lastRejects[key] = l.qc_rejected;
+    return `<div class="lane">
+      <b>${l.label}</b>
+      <div class="conv">${'<span class="dot"></span>'.repeat(l.on_conveyor)}</div>
+      <div class="qc${flash}">QC</div>
+      <div class="slots">${Array.from({ length: 5 }, (_, i) => `<span class="slot${i < l.buffer ? " full" : ""}"></span>`).join("")}
+        <span class="muted" style="margin-left:6px">${l.buffer}/5</span></div>
+      <div class="sub">${l.made} made · ${l.qc_rejected} rejected at QC · defect rate ${(l.defect_rate * 100).toFixed(0)}%${l.blocked ? '<span class="tag">BLOCKED</span>' : ""}</div>
+    </div>`;
+  }).join("");
+
+  $("st-asm").classList.toggle("active", s.assembly.busy);
+  $("asm-ring").textContent = s.assembly.ring || "idle";
+  $("asm-bar").style.width = (s.assembly.progress * 100) + "%";
+  $("insp-q").textContent = s.inspection_queue;
+  $("st-insp").classList.toggle("active", s.inspection_queue > 0);
+  $("pack-q").textContent = s.packaging_queue;
+  $("st-pack").classList.toggle("active", s.packaging_queue > 0);
+  $("packed").textContent = c.packed;
+
+  $("k-made").textContent = c.parts_made;
+  $("k-prej").textContent = c.parts_rejected;
+  $("k-built").textContent = c.rings_built;
+  $("k-rrej").textContent = c.rings_rejected;
+  $("k-a").textContent = pct(k.availability);
+  $("k-p").textContent = pct(k.performance);
+  $("k-q").textContent = pct(k.quality);
+  $("k-oee").textContent = pct(k.oee);
+
+  $("rejects").innerHTML = s.rejects.map(r =>
+    `<tr><td>${r.time.toFixed(0)} s</td><td>${esc(r.item_id)}</td><td>${esc(r.station)}</td><td class="reason">${esc(r.reason)}</td></tr>`
+  ).join("") || '<tr><td colspan="4" class="muted">No defects yet</td></tr>';
+  $("log").innerHTML = s.events.map(e => `<li class="${e.level}"><span>${e.time.toFixed(0)} s</span>${esc(e.message)}</li>`).join("");
+}
+
+async function refresh() {
+  try {
+    const r = await fetch("/api/state", { cache: "no-store" });
+    render(await r.json());
+  } catch {
+    $("offline").style.display = "block";
+    $("state").textContent = "OFFLINE";
+  }
+}
+refresh();
+setInterval(refresh, 500);
+</script>
+</body>
+</html>

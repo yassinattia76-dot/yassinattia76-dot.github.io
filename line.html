@@ -150,6 +150,38 @@
         <p>OEE = Availability × Performance × Quality. Availability drops while the line is in a fault, Performance compares rings built with the ideal of one ring every 2 seconds, and Quality is the share of inspected rings that pass.</p>
       </div>
     </div>
+
+    <section class="block" id="backend" style="margin-top:48px">
+      <div class="eyebrow"><b>03</b> / Python backend</div>
+      <h2>The full project: Python backend, HMI, InfluxDB and Grafana</h2>
+      <p style="color:var(--muted);max-width:760px;margin-top:-14px">The demo above runs in your browser. The full project runs the line logic in <b>Python</b>, with four components: band, head, stone and ring box. An HMI controls it, and data goes to <b>InfluxDB</b> and a <b>Grafana</b> dashboard. Every defective part or ring is logged with its ID, the station that rejected it and the reason.</p>
+      <img src="images/hmi-backend.jpg" alt="HMI of the Python backend: Start, Stop, Reset and fault buttons, four component lanes with QC gates and buffers, stations, OEE and a table of defective items with their reasons" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:8px 0 22px" loading="lazy">
+      <div class="two-col" style="margin-top:0">
+        <div class="note">
+          <h3>What it does</h3>
+          <ul>
+            <li><b>Backend (Python):</b> lanes, QC gates, buffers, assembly, inspection, packaging, machine states, faults and OEE.</li>
+            <li><b>Defects with reasons:</b> for example <code>H-0042 rejected at QC Head: bent prong</code>, or <code>R-0017 rejected at Inspection: chipped stone on stone S-0051 (missed by QC)</code>.</li>
+            <li><b>HMI:</b> Start, Stop, Reset, Simulate fault and Clear fault, the machine state and a red banner when the line is faulted.</li>
+            <li><b>InfluxDB + Grafana:</b> temperature, machine state, parts produced, rejects by station, the latest defects and OEE.</li>
+            <li><b>Tested:</b> 13 unit tests for the state machine, production, defects and KPIs.</li>
+          </ul>
+        </div>
+        <div class="note">
+          <h3>Run it yourself</h3>
+          <p>Needs Python 3.10 or newer. Nothing to install.</p>
+          <pre class="code" style="max-height:none">python server.py
+# open http://127.0.0.1:8000
+
+docker compose up -d   # InfluxDB + Grafana
+# open http://localhost:3000</pre>
+          <div class="links" style="margin-top:14px;display:flex;gap:16px;flex-wrap:wrap">
+            <a href="https://github.com/yassinattia76-dot/yassinattia76-dot.github.io/tree/main/project">Source code on GitHub ↗</a>
+            <a href="https://github.com/yassinattia76-dot/yassinattia76-dot.github.io/blob/main/project/README.md">README ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
