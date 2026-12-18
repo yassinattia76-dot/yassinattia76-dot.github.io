@@ -1,183 +1,180 @@
-<!DOCTYPE HTML>
-<!--
-	Solid State by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Solid State by HTML5 UP</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced Programming · Yassin Ahmed</title>
+  <meta name="description" content="Advanced Programming portfolio of Yassin Ahmed, SRH Berlin: a Pygame space shooter and a gold ring production line simulation.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">YA<span>.</span></a>
+      <nav class="nav">
+        <a class="active" href="index.html">Home</a>
+        <a href="game.html">Pygame</a>
+        <a href="line.html">Production line</a>
+      </nav>
+    </div>
+  </header>
 
-		<!-- Page Wrapper -->
-			<div id="page-wrapper">
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">SRH Berlin &nbsp;/&nbsp; Applied Mechatronics &nbsp;/&nbsp; 2026</div>
+        <h1>Advanced<br>Programming<span class="dot">.</span></h1>
+        <p class="lead">I'm Yassin Ahmed. I write code that controls moving things, from a ship dodging falling enemies to a three-lane line that builds gold rings.</p>
+        <div class="actions">
+          <a class="btn btn-dark" href="game.html">Play Star Blaster ↗</a>
+          <a class="btn-link" href="line.html">Run the ring line →</a>
+        </div>
+      </div>
 
-				<!-- Header -->
-					<header id="header" class="alt">
-						<h1><a href="index.html">Solid State</a></h1>
-						<nav>
-							<a href="#menu">Menu</a>
-						</nav>
-					</header>
+      <div class="figure">
+        <svg viewBox="0 0 420 330" role="img" aria-label="Exploded drawing of the three gold ring components">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#e7c25a"/>
+              <stop offset=".5" stop-color="#c9971c"/>
+              <stop offset="1" stop-color="#e7c25a"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#16202e" stroke-width="1.6" fill="none">
+            <!-- 01 stone -->
+            <polygon points="170,40 230,40 245,58 200,95 155,58" fill="#eaf4ff"/>
+            <polyline points="155,58 245,58"/>
+            <polyline points="170,40 185,58 200,40 215,58 230,40"/>
+            <polyline points="185,58 200,95 215,58"/>
+            <!-- 02 head -->
+            <path d="M165 135 h70 l-12 28 h-46 z" fill="url(#g)"/>
+            <path d="M168 135 l-6 -18 M232 135 l6 -18 M187 135 l-3 -16 M213 135 l3 -16"/>
+            <!-- 03 band -->
+            <ellipse cx="200" cy="245" rx="92" ry="34" fill="url(#g)"/>
+            <ellipse cx="200" cy="240" rx="74" ry="22" fill="#f6ecd0"/>
+          </g>
+          <!-- guide lines -->
+          <g stroke="#7d6420" stroke-width="1" stroke-dasharray="4 4">
+            <line x1="200" y1="100" x2="200" y2="114"/>
+            <line x1="200" y1="168" x2="200" y2="210"/>
+            <line x1="250" y1="62" x2="320" y2="62"/>
+            <line x1="240" y1="145" x2="320" y2="145"/>
+            <line x1="292" y1="245" x2="320" y2="245"/>
+          </g>
+          <g font-family="Consolas, monospace" font-size="13" fill="#16202e">
+            <text x="326" y="66">01 Stone</text>
+            <text x="326" y="149">02 Head</text>
+            <text x="326" y="249">03 Band</text>
+          </g>
+        </svg>
+        <div class="caption">FIG. 01 &nbsp;/&nbsp; GOLD RING ASSEMBLY</div>
+      </div>
+    </section>
 
-				<!-- Menu -->
-					<nav id="menu">
-						<div class="inner">
-							<h2>Menu</h2>
-							<ul class="links">
-								<li><a href="index.html">Home</a></li>
-								<li><a href="generic.html">Generic</a></li>
-								<li><a href="elements.html">Elements</a></li>
-								<li><a href="#">Log In</a></li>
-								<li><a href="#">Sign Up</a></li>
-							</ul>
-							<a href="#" class="close">Close</a>
-						</div>
-					</nav>
+    <section class="block">
+      <div class="eyebrow"><b>01</b> / Practical work</div>
+      <h2>Featured projects</h2>
+      <div class="cards">
+        <a class="card" href="game.html">
+          <div class="thumb">
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="180" fill="#0f0f19"/>
+              <g fill="#fff" opacity=".6">
+                <circle cx="30" cy="20" r="1"/><circle cx="90" cy="60" r="1"/><circle cx="250" cy="30" r="1"/>
+                <circle cx="290" cy="110" r="1"/><circle cx="140" cy="140" r="1"/><circle cx="200" cy="90" r="1"/>
+              </g>
+              <rect x="60" y="30" width="26" height="18" fill="#dc3c3c"/>
+              <rect x="200" y="50" width="26" height="18" fill="#dc3c3c"/>
+              <rect x="140" y="12" width="26" height="18" fill="#dc3c3c"/>
+              <circle cx="260" cy="95" r="8" fill="#3cc864"/>
+              <rect x="158" y="96" width="3" height="10" fill="#fadc46"/>
+              <rect x="158" y="70" width="3" height="10" fill="#fadc46"/>
+              <polygon points="160,128 145,152 175,152" fill="#468cff"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="eyebrow">Python / Pygame</div>
+            <h3>Star Blaster ↗</h3>
+            <p>Shoot falling enemies, grab extra lives and survive as the levels speed up.</p>
+          </div>
+        </a>
+        <a class="card" href="line.html">
+          <div class="thumb">
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="180" fill="#121a2b"/>
+              <g fill="#2a3756">
+                <rect x="20" y="40" width="140" height="10" rx="5"/>
+                <rect x="20" y="85" width="140" height="10" rx="5"/>
+                <rect x="20" y="130" width="140" height="10" rx="5"/>
+                <rect x="170" y="85" width="135" height="10" rx="5"/>
+              </g>
+              <g fill="#c9971c">
+                <circle cx="60" cy="38" r="8" fill="none" stroke="#e7c25a" stroke-width="4"/>
+                <circle cx="120" cy="38" r="8" fill="none" stroke="#e7c25a" stroke-width="4"/>
+                <rect x="70" y="76" width="16" height="9"/>
+                <rect x="130" y="76" width="16" height="9"/>
+              </g>
+              <polygon points="80,120 90,120 94,126 85,132 76,126" fill="#cfe6ff"/>
+              <rect x="190" y="50" width="34" height="36" fill="none" stroke="#5d6b8c" stroke-width="2"/>
+              <rect x="250" y="50" width="34" height="36" fill="none" stroke="#5d6b8c" stroke-width="2"/>
+              <circle cx="207" cy="80" r="6" fill="none" stroke="#e7c25a" stroke-width="3"/>
+              <text x="186" y="125" font-family="Consolas, monospace" font-size="11" fill="#9fb0d0">OEE 87.4%</text>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="eyebrow">Automation / JavaScript</div>
+            <h3>Gold ring production line ↗</h3>
+            <p>Start the conveyors, raise the defect rates, trigger a fault and watch the OEE.</p>
+          </div>
+        </a>
+      </div>
+    </section>
 
-				<!-- Banner -->
-					<section id="banner">
-						<div class="inner">
-							<div class="logo"><span class="icon fa-gem"></span></div>
-							<h2>YA</h2>
-							<p>Another free + fully responsive site template by <a href="http://html5up.net">HTML5 UP</a></p>
-						</div>
-					</section>
+    <section class="block">
+      <div class="eyebrow"><b>02</b> / Coursework</div>
+      <h2>What's inside</h2>
+      <div class="list">
+        <a class="row" href="game.html">
+          <div class="eyebrow">Project 01</div>
+          <div><h3>Star Blaster in the browser</h3><p>Playable version of my Pygame game, the five classes explained, and the Python source.</p></div>
+          <span>↗</span>
+        </a>
+        <a class="row" href="game.html#source">
+          <div class="eyebrow">Source</div>
+          <div><h3>Download game.py</h3><p>The original Pygame code. Run it with <code>python game.py</code>.</p></div>
+          <span>↓</span>
+        </a>
+        <a class="row" href="line.html">
+          <div class="eyebrow">Project 02</div>
+          <div><h3>Gold ring production line</h3><p>Three part lanes, quality checks, buffers, assembly, inspection and packaging.</p></div>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
 
-				<!-- Wrapper -->
-					<section id="wrapper">
+    <section class="block about">
+      <div>
+        <div class="eyebrow"><b>03</b> / About</div>
+        <h2 style="margin-top:12px">About this portfolio</h2>
+      </div>
+      <div>
+        <p>This site collects my Advanced Programming coursework at SRH Berlin. It covers object-oriented Python with Pygame, and a production line simulation that tracks quality and OEE the way a real factory would.</p>
+        <p>Everything runs in the browser with no installs. The original Python source is available to download.</p>
+        <div class="facts">
+          <div class="fact"><div class="eyebrow">Student</div><div>Yassin Ahmed</div></div>
+          <div class="fact"><div class="eyebrow">Matriculation no.</div><div>100008373</div></div>
+          <div class="fact"><div class="eyebrow">University</div><div>SRH Berlin</div></div>
+          <div class="fact"><div class="eyebrow">Course</div><div>Advanced Programming</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-						<!-- One -->
-							<section id="one" class="wrapper spotlight style1">
-								<div class="inner">
-									<a href="#" class="image"><img src="images/pic01.jpg" alt="" /></a>
-									<div class="content">
-										<h2 class="major">Magna arcu feugiat</h2>
-										<p>Lorem ipsum dolor sit amet, etiam lorem adipiscing elit. Cras turpis ante, nullam sit amet turpis non, sollicitudin posuere urna. Mauris id tellus arcu. Nunc vehicula id nulla dignissim dapibus. Nullam ultrices, neque et faucibus viverra, ex nulla cursus.</p>
-										<a href="#" class="special">Learn more</a>
-									</div>
-								</div>
-							</section>
-
-						<!-- Two -->
-							<section id="two" class="wrapper alt spotlight style2">
-								<div class="inner">
-									<a href="#" class="image"><img src="images/pic02.jpg" alt="" /></a>
-									<div class="content">
-										<h2 class="major">Tempus adipiscing</h2>
-										<p>Lorem ipsum dolor sit amet, etiam lorem adipiscing elit. Cras turpis ante, nullam sit amet turpis non, sollicitudin posuere urna. Mauris id tellus arcu. Nunc vehicula id nulla dignissim dapibus. Nullam ultrices, neque et faucibus viverra, ex nulla cursus.</p>
-										<a href="#" class="special">Learn more</a>
-									</div>
-								</div>
-							</section>
-
-						<!-- Three -->
-							<section id="three" class="wrapper spotlight style3">
-								<div class="inner">
-									<a href="#" class="image"><img src="images/pic03.jpg" alt="" /></a>
-									<div class="content">
-										<h2 class="major">Nullam dignissim</h2>
-										<p>Lorem ipsum dolor sit amet, etiam lorem adipiscing elit. Cras turpis ante, nullam sit amet turpis non, sollicitudin posuere urna. Mauris id tellus arcu. Nunc vehicula id nulla dignissim dapibus. Nullam ultrices, neque et faucibus viverra, ex nulla cursus.</p>
-										<a href="#" class="special">Learn more</a>
-									</div>
-								</div>
-							</section>
-
-						<!-- Four -->
-							<section id="four" class="wrapper alt style1">
-								<div class="inner">
-									<h2 class="major">Vitae phasellus</h2>
-									<p>Cras mattis ante fermentum, malesuada neque vitae, eleifend erat. Phasellus non pulvinar erat. Fusce tincidunt, nisl eget mattis egestas, purus ipsum consequat orci, sit amet lobortis lorem lacus in tellus. Sed ac elementum arcu. Quisque placerat auctor laoreet.</p>
-									<section class="features">
-										<article>
-											<a href="#" class="image"><img src="images/pic04.jpg" alt="" /></a>
-											<h3 class="major">Sed feugiat lorem</h3>
-											<p>Lorem ipsum dolor sit amet, consectetur adipiscing vehicula id nulla dignissim dapibus ultrices.</p>
-											<a href="#" class="special">Learn more</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/pic05.jpg" alt="" /></a>
-											<h3 class="major">Nisl placerat</h3>
-											<p>Lorem ipsum dolor sit amet, consectetur adipiscing vehicula id nulla dignissim dapibus ultrices.</p>
-											<a href="#" class="special">Learn more</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/pic06.jpg" alt="" /></a>
-											<h3 class="major">Ante fermentum</h3>
-											<p>Lorem ipsum dolor sit amet, consectetur adipiscing vehicula id nulla dignissim dapibus ultrices.</p>
-											<a href="#" class="special">Learn more</a>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/pic07.jpg" alt="" /></a>
-											<h3 class="major">Fusce consequat</h3>
-											<p>Lorem ipsum dolor sit amet, consectetur adipiscing vehicula id nulla dignissim dapibus ultrices.</p>
-											<a href="#" class="special">Learn more</a>
-										</article>
-									</section>
-									<ul class="actions">
-										<li><a href="#" class="button">Browse All</a></li>
-									</ul>
-								</div>
-							</section>
-
-					</section>
-
-				<!-- Footer -->
-					<section id="footer">
-						<div class="inner">
-							<h2 class="major">Get in touch</h2>
-							<p>Cras mattis ante fermentum, malesuada neque vitae, eleifend erat. Phasellus non pulvinar erat. Fusce tincidunt, nisl eget mattis egestas, purus ipsum consequat orci, sit amet lobortis lorem lacus in tellus. Sed ac elementum arcu. Quisque placerat auctor laoreet.</p>
-							<form method="post" action="#">
-								<div class="fields">
-									<div class="field">
-										<label for="name">Name</label>
-										<input type="text" name="name" id="name" />
-									</div>
-									<div class="field">
-										<label for="email">Email</label>
-										<input type="email" name="email" id="email" />
-									</div>
-									<div class="field">
-										<label for="message">Message</label>
-										<textarea name="message" id="message" rows="4"></textarea>
-									</div>
-								</div>
-								<ul class="actions">
-									<li><input type="submit" value="Send Message" /></li>
-								</ul>
-							</form>
-							<ul class="contact">
-								<li class="icon solid fa-home">
-									Untitled Inc<br />
-									1234 Somewhere Road Suite #2894<br />
-									Nashville, TN 00000-0000
-								</li>
-								<li class="icon solid fa-phone">(000) 000-0000</li>
-								<li class="icon solid fa-envelope"><a href="#">information@untitled.tld</a></li>
-								<li class="icon brands fa-twitter"><a href="#">twitter.com/untitled-tld</a></li>
-								<li class="icon brands fa-facebook-f"><a href="#">facebook.com/untitled-tld</a></li>
-								<li class="icon brands fa-instagram"><a href="#">instagram.com/untitled-tld</a></li>
-							</ul>
-							<ul class="copyright">
-								<li>&copy; Untitled Inc. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</section>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Yassin Ahmed · Matr. 100008373</span>
+      <span>SRH Berlin · Applied Mechatronics</span>
+    </div>
+  </footer>
+</body>
 </html>

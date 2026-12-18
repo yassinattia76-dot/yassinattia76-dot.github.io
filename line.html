@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gold ring production line · Yassin Ahmed</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .ctl {
+      font-family: var(--mono); font-size: 13px; color: #e8ecf4; background: var(--navy-2);
+      border: 1px solid #33415f; border-radius: 8px; padding: 9px 14px; cursor: pointer;
+    }
+    .ctl:hover { border-color: #5d6b8c; }
+    .ctl.go { background: #1f6b48; border-color: #2f9e6a; }
+    .ctl.warn { color: #ffb4a8; border-color: #8a3b33; }
+    .ctl-label { font-family: var(--mono); font-size: 12px; color: #aeb8cc; display: inline-flex; align-items: center; gap: 6px; }
+    .ctl-input, .ctl-select {
+      font-family: var(--mono); font-size: 13px; width: 64px; padding: 8px; border-radius: 8px;
+      border: 1px solid #33415f; background: #0e1422; color: #fff;
+    }
+    .ctl-select { width: auto; }
+    details.settings { font-family: var(--mono); font-size: 12px; color: #aeb8cc; margin-bottom: 12px; }
+    details.settings summary { cursor: pointer; color: var(--gold); }
+    details.settings .grid { display: flex; gap: 18px; flex-wrap: wrap; padding: 12px 0 4px; }
+    .status { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 13px; }
+    .status .pill { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; }
+    #status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .progress { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; color: #aeb8cc; margin-bottom: 10px; }
+    .progress .track { flex: 1; height: 6px; background: #26324d; border-radius: 3px; overflow: hidden; }
+    #progress-bar { height: 100%; width: 0; background: var(--gold); transition: width .2s; }
+    .canvas-wrap { background: #0e1422; border-radius: 12px; overflow-x: auto; }
+    #line { width: 100%; min-width: 760px; aspect-ratio: 1000 / 360; display: block; }
+    .lane-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .lane-stat { background: #1b2640; border-radius: 10px; padding: 10px 12px; font-family: var(--mono); font-size: 12px; color: #aeb8cc; }
+    .lane-stat b { color: #fff; display: block; font-size: 13px; margin-bottom: 2px; }
+    .kpis { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 12px; }
+    .kpi { background: #1b2640; border-radius: 10px; padding: 12px; }
+    .kpi .k { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #8f9bb5; }
+    .kpi .v { font-size: 22px; font-weight: 750; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi.oee { background: #3a2f12; }
+    .kpi.oee .v { color: var(--gold); }
+    .log-box { margin-top: 12px; background: #0e1422; border-radius: 10px; padding: 12px 14px; }
+    .log-box .head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: #8f9bb5; margin-bottom: 8px; }
+    #log { list-style: none; margin: 0; padding: 0; max-height: 160px; overflow: auto; font-family: var(--mono); font-size: 12.5px; }
+    #log li { padding: 3px 0; color: #c9d3e6; }
+    #log li span { color: #5d6b8c; margin-right: 10px; }
+    #log li.bad { color: #ff8f80; } #log li.warn { color: #f2c46b; } #log li.ok { color: #7ee0b0; }
+    @media (max-width: 860px) { .kpis { grid-template-columns: repeat(2, 1fr); } .lane-stats { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">YA<span>.</span></a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="game.html">Pygame</a>
+        <a class="active" href="line.html">Production line</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div class="eyebrow"><b>02</b> / Final project</div>
+      <h1>Gold ring production line<span class="dot">.</span></h1>
+      <p>Three lanes make the parts of a gold ring: the band, the prong head and the gemstone. Each part passes a quality gate, waits in a buffer, then the ring is assembled, inspected, polished and packed.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-top">
+        <div class="panel-title"><b>L01</b> / Browser demo · JavaScript simulation</div>
+        <div class="status">
+          <span class="pill"><span id="status-dot"></span><span id="status">Standby</span></span>
+          <span id="temp">22 °C</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="ctl go" id="start">▶ Start</button>
+        <button class="ctl" id="stop">■ Stop</button>
+        <button class="ctl warn" id="fault">Simulate fault</button>
+        <button class="ctl" id="clear">Clear fault</button>
+        <label class="ctl-label">Target <input class="ctl-input" id="target" type="number" min="1" max="500" value="30"></label>
+        <button class="ctl" id="reset">Reset &amp; apply</button>
+        <label class="ctl-label">Speed
+          <select class="ctl-select" id="speed">
+            <option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option>
+          </select>
+        </label>
+      </div>
+
+      <details class="settings">
+        <summary>▸ Defect rates per lane · apply with Reset</summary>
+        <div class="grid">
+          <label class="ctl-label">Band % <input class="ctl-input" id="def-band" type="number" min="0" max="100" value="5"></label>
+          <label class="ctl-label">Head % <input class="ctl-input" id="def-head" type="number" min="0" max="100" value="7"></label>
+          <label class="ctl-label">Stone % <input class="ctl-input" id="def-stone" type="number" min="0" max="100" value="10"></label>
+        </div>
+      </details>
+
+      <div class="progress">
+        <span id="progress-text">0 / 30 rings packed</span>
+        <div class="track"><div id="progress-bar"></div></div>
+      </div>
+
+      <div class="canvas-wrap"><canvas id="line" aria-label="Animated diagram of the gold ring production line"></canvas></div>
+
+      <div class="lane-stats">
+        <div class="lane-stat"><b>Band lane</b><span id="lane-band">0 made</span></div>
+        <div class="lane-stat"><b>Head lane</b><span id="lane-head">0 made</span></div>
+        <div class="lane-stat"><b>Stone lane</b><span id="lane-stone">0 made</span></div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="k">Parts made</div><div class="v" id="k-made">0</div></div>
+        <div class="kpi"><div class="k">Rejected</div><div class="v" id="k-rej">0</div></div>
+        <div class="kpi"><div class="k">Rings built</div><div class="v" id="k-built">0</div></div>
+        <div class="kpi"><div class="k">Availability</div><div class="v" id="k-avail">0.0%</div></div>
+        <div class="kpi"><div class="k">Performance</div><div class="v" id="k-perf">0.0%</div></div>
+        <div class="kpi"><div class="k">Quality</div><div class="v" id="k-qual">0.0%</div></div>
+        <div class="kpi oee"><div class="k">OEE</div><div class="v" id="k-oee">0.0%</div></div>
+      </div>
+
+      <div class="log-box">
+        <div class="head"><span>Event log</span><span>Demo · offline</span></div>
+        <ul id="log"></ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="note">
+        <h3>How the line works</h3>
+        <ul>
+          <li>Each lane makes at most one part per second: a cast gold band, a prong head, or a cut gemstone.</li>
+          <li>The QC gate removes 95% of defective parts. Good parts wait in a buffer with five places.</li>
+          <li>Assembly takes one of each part, solders the head to the band and sets the stone (2 s). This is the bottleneck.</li>
+          <li>Final inspection rejects rings with a defect QC missed (porosity, weak solder, loose stone) or a polish scratch.</li>
+          <li>Only rings that pass are polished and packed, and only those count toward the target.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>Try a blocked feed</h3>
+        <p>Open the defect rates, set Stone to 100% and select Reset &amp; apply, then Start. No good stones reach the buffer, so the Band and Head buffers fill up and both lanes block. Set Stone back to 10% and reset to run normally again.</p>
+        <h3 style="margin-top:18px">OEE</h3>
+        <p>OEE = Availability × Performance × Quality. Availability drops while the line is in a fault, Performance compares rings built with the ideal of one ring every 2 seconds, and Quality is the share of inspected rings that pass.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Yassin Ahmed · Matr. 100008373</span>
+      <span>SRH Berlin · Applied Mechatronics</span>
+    </div>
+  </footer>
+  <script src="line.js"></script>
+</body>
+</html>
